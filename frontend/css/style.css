@@ -1,0 +1,203 @@
+/*
+ * 姓名：裴婉欣 | 学号：24001010130 | 时间：2026-11-19 | 大模型：Trae AI
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+#peiwanxin_canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+}
+
+.peiwanxin_container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.peiwanxin_header {
+  text-align: center;
+  margin-bottom: 50px;
+  padding: 40px 60px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  max-width: 800px;
+  width: 100%;
+}
+
+.peiwanxin_title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+.peiwanxin_info {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.peiwanxin_tag {
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: #fff;
+  background: rgba(102, 126, 234, 0.3);
+  border: 1px solid rgba(102, 126, 234, 0.5);
+}
+
+.peiwanxin_id {
+  background: rgba(118, 75, 162, 0.3);
+  border-color: rgba(118, 75, 162, 0.5);
+}
+
+.peiwanxin_category {
+  background: rgba(240, 147, 251, 0.25);
+  border-color: rgba(240, 147, 251, 0.5);
+}
+
+.peiwanxin_nav {
+  max-width: 1100px;
+  width: 100%;
+}
+
+.peiwanxin_nav_title {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+  padding-left: 12px;
+  border-left: 4px solid #667eea;
+}
+
+.peiwanxin_cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.peiwanxin_card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+  color: #fff;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.peiwanxin_card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.peiwanxin_card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(102, 126, 234, 0.6);
+  box-shadow: 0 12px 40px rgba(102, 126, 234, 0.3);
+}
+
+.peiwanxin_card:hover::before {
+  left: 100%;
+}
+
+.peiwanxin_card_icon {
+  font-size: 2.2rem;
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(102, 126, 234, 0.25);
+  border-radius: 14px;
+}
+
+.peiwanxin_card_body h3 {
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.peiwanxin_card_body p {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.peiwanxin_card_status {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #11998e, #38ef7d);
+  color: #fff;
+}
+
+.peiwanxin_card[data-status="pending"] .peiwanxin_card_status {
+  background: linear-gradient(90deg, #f12711, #f5af19);
+}
+
+.peiwanxin_footer {
+  margin-top: 60px;
+  padding: 20px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .peiwanxin_title {
+    font-size: 1.6rem;
+  }
+  .peiwanxin_header {
+    padding: 28px 20px;
+  }
+  .peiwanxin_cards {
+    grid-template-columns: 1fr;
+  }
+}
