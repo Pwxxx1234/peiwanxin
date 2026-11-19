@@ -1,0 +1,332 @@
+<!--
+  姓名：裴婉欣 | 学号：240010101030 | 时间：2026-11-19 | 大模型：Trae AI
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科技新闻 - 知乎</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { overflow-y: auto; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; }
+    .peiwanxin_page { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+    .peiwanxin_back { display:inline-flex; align-items:center; gap:6px; color:#5a6a8a; text-decoration:none; margin-bottom:20px; font-size:0.9rem; transition:color 0.2s; }
+    .peiwanxin_back:hover { color:#667eea; }
+
+    .peiwanxin_hero {
+      text-align: center;
+      padding: 36px 20px 28px;
+      margin-bottom: 28px;
+      background: linear-gradient(135deg, rgba(102,126,234,0.08), rgba(118,75,162,0.08));
+      border-radius: 20px;
+      border: 1px solid rgba(102,126,234,0.15);
+    }
+    .peiwanxin_hero h1 { color:#1f2937; font-size:1.9rem; margin-bottom:6px; }
+    .peiwanxin_hero p { color:#6b7280; font-size:0.95rem; }
+    .peiwanxin_stats {
+      margin-top: 14px;
+      display: inline-flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .peiwanxin_stat {
+      background: #ffffff;
+      border: 1px solid #e4e8ef;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      color: #4a5568;
+    }
+    .peiwanxin_stat strong { color:#667eea; margin-right:4px; }
+
+    .peiwanxin_api_bar {
+      background: #ffffff;
+      border: 1px solid #e4e8ef;
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 20px rgba(102,126,234,0.08);
+    }
+    .peiwanxin_api_bar .peiwanxin_api_label { color:#4a5568; font-size:0.85rem; font-weight:500; }
+    .peiwanxin_api_bar code {
+      background: #f0f4ff;
+      color: #667eea;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-family: "Menlo","Monaco","Consolas","Courier New",monospace;
+      border: 1px solid #dbe3ff;
+    }
+    .peiwanxin_api_btn {
+      margin-left: auto;
+      padding: 6px 16px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: transform 0.2s;
+    }
+    .peiwanxin_api_btn:hover { transform: translateY(-1px); }
+
+    .peiwanxin_grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+    .peiwanxin_grid .peiwanxin_card {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      background: #ffffff;
+      border: 1px solid #e4e8ef;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      padding: 0;
+      position: static;
+    }
+    .peiwanxin_grid .peiwanxin_card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(102,126,234,0.2);
+      border-color: #c7d2fe;
+    }
+    .peiwanxin_news_cover {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+    .peiwanxin_grid .peiwanxin_card .peiwanxin_card_body {
+      padding: 18px 22px 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: #1f2937;
+    }
+    .peiwanxin_grid .peiwanxin_card .peiwanxin_card_body h3 { color: #1f2937 !important; }
+    .peiwanxin_grid .peiwanxin_card .peiwanxin_card_body p  { color: #4b5563 !important; }
+    .peiwanxin_news_header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .peiwanxin_news_title {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #1f2937;
+      line-height: 1.4;
+      margin: 0;
+      flex: 1;
+    }
+    .peiwanxin_news_id {
+      flex-shrink: 0;
+      background: #f0f4ff;
+      color: #667eea;
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+    .peiwanxin_news_summary {
+      color: #4b5563;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0;
+      flex: 1;
+    }
+    .peiwanxin_news_meta {
+      display: flex;
+      gap: 18px;
+      font-size: 0.78rem;
+      color: #6b7280;
+      padding-top: 12px;
+      border-top: 1px dashed #e5e7eb;
+    }
+    .peiwanxin_news_meta span { display: inline-flex; align-items: center; gap: 4px; }
+
+    .peiwanxin_loading, .peiwanxin_empty, .peiwanxin_error {
+      text-align: center;
+      padding: 60px 20px;
+      color: #718096;
+      font-size: 0.95rem;
+    }
+    .peiwanxin_error { color: #dc2626; }
+
+    .peiwanxin_raw {
+      margin-top: 30px;
+      background: #ffffff;
+      border: 1px solid #e4e8ef;
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .peiwanxin_raw summary {
+      color: #4a5568;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 4px 0;
+      font-weight: 500;
+    }
+    .peiwanxin_raw pre {
+      margin-top: 12px;
+      background: #1e293b;
+      padding: 14px 16px;
+      border-radius: 8px;
+      color: #a5e9ff;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    @media (max-width: 640px) {
+      .peiwanxin_grid { grid-template-columns: 1fr; }
+      .peiwanxin_page { padding: 24px 14px; }
+      .peiwanxin_hero h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="peiwanxin_page">
+    <a href="index.html" class="peiwanxin_back">← 返回首页</a>
+
+    <div class="peiwanxin_hero">
+      <h1>📰 科技新闻</h1>
+      <p>每日精选全球前沿科技资讯</p>
+      <div class="peiwanxin_stats" id="peiwanxin_stats"></div>
+    </div>
+
+    <div class="peiwanxin_api_bar">
+      <span class="peiwanxin_api_label">后端接口：</span>
+      <code>GET /api/news</code>
+      <span class="peiwanxin_api_label">详情：</span>
+      <code>GET /api/news/:id</code>
+      <span style="color:#9ca3af;font-size:0.85rem;">（端口 8325 · RESTful MVC）</span>
+      <button class="peiwanxin_api_btn" id="peiwanxin_refresh">🔄 刷新</button>
+    </div>
+
+    <div id="peiwanxin_loading" class="peiwanxin_loading">⏳ 正在加载科技新闻...</div>
+    <div id="peiwanxin_grid" class="peiwanxin_grid" style="display:none;"></div>
+    <div id="peiwanxin_empty" class="peiwanxin_empty" style="display:none;">📭 暂无新闻数据</div>
+    <div id="peiwanxin_error" class="peiwanxin_error" style="display:none;"></div>
+
+    <details class="peiwanxin_raw" id="peiwanxin_raw_box" style="display:none;">
+      <summary>🔧 查看接口原始 JSON 响应</summary>
+      <pre id="peiwanxin_raw_content"></pre>
+    </details>
+  </div>
+
+  <script>
+    /*
+     * 姓名：裴婉欣 | 学号：240010101030 | 时间：2026-11-19 | 大模型：Trae AI
+     */
+    (function () {
+      var peiwanxinLoading = document.getElementById('peiwanxin_loading');
+      var peiwanxinGrid = document.getElementById('peiwanxin_grid');
+      var peiwanxinEmpty = document.getElementById('peiwanxin_empty');
+      var peiwanxinError = document.getElementById('peiwanxin_error');
+      var peiwanxinRawBox = document.getElementById('peiwanxin_raw_box');
+      var peiwanxinRawContent = document.getElementById('peiwanxin_raw_content');
+      var peiwanxinRefresh = document.getElementById('peiwanxin_refresh');
+      var peiwanxinStats = document.getElementById('peiwanxin_stats');
+
+      function peiwanxin_showOnly(el) {
+        [peiwanxinLoading, peiwanxinGrid, peiwanxinEmpty, peiwanxinError].forEach(function (x) { x.style.display = 'none'; });
+        if (el) el.style.display = '';
+      }
+
+      function peiwanxin_formatTime(t) {
+        if (!t) return '-';
+        var d = new Date(t);
+        if (isNaN(d.getTime())) return t;
+        var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+
+      function peiwanxin_renderList(list) {
+        if (!list || list.length === 0) {
+          peiwanxin_showOnly(peiwanxinEmpty);
+          return;
+        }
+
+        var sources = {};
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].peiwanxin_source) sources[list[i].peiwanxin_source] = true;
+        }
+        peiwanxinStats.innerHTML =
+          '<span class="peiwanxin_stat"><strong>' + list.length + '</strong>条新闻</span>' +
+          '<span class="peiwanxin_stat"><strong>' + Object.keys(sources).length + '</strong>个来源</span>';
+
+        var html = '';
+        for (var i = 0; i < list.length; i++) {
+          var n = list[i];
+          var cover = n.peiwanxin_image_url || '';
+          html += '<div class="peiwanxin_card">';
+          if (cover) {
+            html += '<img class="peiwanxin_news_cover" src="' + cover + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">';
+          }
+          html += '  <div class="peiwanxin_card_body">';
+          html += '    <div class="peiwanxin_news_header">';
+          html += '      <h3 class="peiwanxin_news_title">' + (n.peiwanxin_title || '') + '</h3>';
+          html += '      <span class="peiwanxin_news_id">#' + (n.peiwanxin_id || '') + '</span>';
+          html += '    </div>';
+          html += '    <p class="peiwanxin_news_summary">' + (n.peiwanxin_summary || '') + '</p>';
+          html += '    <div class="peiwanxin_news_meta">';
+          html += '      <span>📰 ' + (n.peiwanxin_source || '-') + '</span>';
+          html += '      <span>🕐 ' + peiwanxin_formatTime(n.peiwanxin_publish_time) + '</span>';
+          html += '    </div>';
+          html += '  </div>';
+          html += '</div>';
+        }
+        peiwanxinGrid.innerHTML = html;
+        peiwanxin_showOnly(peiwanxinGrid);
+      }
+
+      function peiwanxin_loadNews() {
+        peiwanxin_showOnly(peiwanxinLoading);
+        peiwanxinRawBox.style.display = 'none';
+
+        fetch('/api/news')
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            console.log('[News] 接口 /api/news 响应:', data);
+            peiwanxinRawBox.style.display = '';
+            peiwanxinRawContent.textContent = JSON.stringify(data, null, 2);
+            if (data.code === 0) {
+              peiwanxin_renderList(data.data);
+            } else {
+              console.error('[News] 加载失败:', data.msg);
+              peiwanxinError.textContent = '❌ ' + (data.msg || '加载失败');
+              peiwanxin_showOnly(peiwanxinError);
+            }
+          })
+          .catch(function (err) {
+            console.error('[News] 请求异常:', err);
+            peiwanxinError.textContent = '❌ 请求异常：' + err.message;
+            peiwanxin_showOnly(peiwanxinError);
+          });
+      }
+
+      peiwanxinRefresh.addEventListener('click', peiwanxin_loadNews);
+      peiwanxin_loadNews();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!--
+  姓名：裴婉欣 | 学号：240010101030 | 时间：2026-11-19 | 大模型：Trae AI
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接测试 - 知乎</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { overflow-y: auto; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; }
+    .peiwanxin_page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .peiwanxin_back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #5a6a8a;
+      text-decoration: none;
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .peiwanxin_back:hover { color: #667eea; }
+
+    .peiwanxin_form_card {
+      background: #ffffff;
+      border: 1px solid #e4e8ef;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(102,126,234,0.15);
+    }
+    .peiwanxin_form_title {
+      color: #2d3748;
+      font-size: 1.5rem;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .peiwanxin_form_group {
+      margin-bottom: 20px;
+    }
+    .peiwanxin_form_group label {
+      display: block;
+      color: #4a5568;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .peiwanxin_form_group input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #fafbfc;
+      color: #1f2937;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .peiwanxin_form_group input:focus {
+      border-color: #667eea;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+    }
+    .peiwanxin_form_group input::placeholder {
+      color: #9ca3af;
+    }
+    .peiwanxin_form_row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .peiwanxin_submit {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .peiwanxin_submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(102,126,234,0.4);
+    }
+    .peiwanxin_submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .peiwanxin_result {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      border-left: 4px solid transparent;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .peiwanxin_result.peiwanxin_success {
+      display: block;
+      background: #f0fdf4;
+      border-left-color: #10b981;
+      color: #166534;
+    }
+    .peiwanxin_result.peiwanxin_success strong { color: #065f46; }
+    .peiwanxin_result.peiwanxin_error {
+      display: block;
+      background: #fef2f2;
+      border-left-color: #ef4444;
+      color: #991b1b;
+    }
+    .peiwanxin_result.peiwanxin_error strong { color: #7f1d1d; }
+    .peiwanxin_result ul { margin-top: 10px; padding-left: 20px; line-height: 1.9; }
+    .peiwanxin_result ul li { color: #374151; }
+    .peiwanxin_result ul li strong { color: #111827; margin-right: 6px; }
+    @media (max-width: 520px) {
+      .peiwanxin_form_row { grid-template-columns: 1fr; }
+      .peiwanxin_form_card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="peiwanxin_page">
+    <a href="index.html" class="peiwanxin_back">← 返回首页</a>
+
+    <div class="peiwanxin_form_card">
+      <h2 class="peiwanxin_form_title">🔌 MySQL 数据库连接测试</h2>
+
+      <div class="peiwanxin_form_group">
+        <label for="peiwanxin_host">主机 (Host)</label>
+        <input type="text" id="peiwanxin_host" value="localhost" placeholder="localhost">
+      </div>
+
+      <div class="peiwanxin_form_row">
+        <div class="peiwanxin_form_group">
+          <label for="peiwanxin_user">用户名 (User)</label>
+          <input type="text" id="peiwanxin_user" value="root" placeholder="root">
+        </div>
+        <div class="peiwanxin_form_group">
+          <label for="peiwanxin_password">密码 (Password)</label>
+          <input type="password" id="peiwanxin_password" value="root" placeholder="请输入密码">
+        </div>
+      </div>
+
+      <div class="peiwanxin_form_group">
+        <label for="peiwanxin_database">数据库名 (Database)</label>
+        <input type="text" id="peiwanxin_database" value="peiwanxin_db" placeholder="可选">
+      </div>
+
+      <button class="peiwanxin_submit" id="peiwanxin_submit">连接数据库</button>
+
+      <div class="peiwanxin_result" id="peiwanxin_result"></div>
+    </div>
+  </div>
+
+  <script>
+    /*
+     * 姓名：裴婉欣 | 学号：240010101030 | 时间：2026-11-19 | 大模型：Trae AI
+     */
+    (function () {
+      var peiwanxin_btn = document.getElementById('peiwanxin_submit');
+      var peiwanxin_result = document.getElementById('peiwanxin_result');
+
+      function peiwanxin_hideResult() {
+        peiwanxin_result.className = 'peiwanxin_result';
+        peiwanxin_result.innerHTML = '';
+      }
+
+      function peiwanxin_showResult(success, msg, data) {
+        peiwanxin_result.className = 'peiwanxin_result ' + (success ? 'peiwanxin_success' : 'peiwanxin_error');
+        var peiwanxin_html = '';
+        if (success) {
+          peiwanxin_html += '<strong>✅ 数据库连接成功！</strong>';
+          if (data) {
+            peiwanxin_html += '<ul style="margin-top:10px;padding-left:20px;line-height:1.9;">';
+            peiwanxin_html += '<li><strong>用户名：</strong>' + (data.user || '-') + '</li>';
+            peiwanxin_html += '<li><strong>主机地址：</strong>' + (data.host || '-') + '</li>';
+            peiwanxin_html += '<li><strong>数据库名：</strong>' + (data.database || '(未指定)') + '</li>';
+            peiwanxin_html += '<li><strong>MySQL 版本：</strong>' + (data.version || '-') + '</li>';
+            peiwanxin_html += '<li><strong>测试结果：</strong>SELECT 1 → ' + (data.test || '-') + '（✅ 正常）</li>';
+            peiwanxin_html += '</ul>';
+          }
+        } else {
+          peiwanxin_html += '<strong>❌ 数据库连接失败</strong>';
+          peiwanxin_html += '<div style="margin-top:10px;">' + msg + '</div>';
+          var peiwanxin_hint = peiwanxin_getHint(msg);
+          if (peiwanxin_hint) {
+            peiwanxin_html += '<div style="margin-top:10px;color:#ffd7a8;">💡 提示：' + peiwanxin_hint + '</div>';
+          }
+        }
+        peiwanxin_result.innerHTML = peiwanxin_html;
+      }
+
+      function peiwanxin_getHint(msg) {
+        if (!msg) return '';
+        if (msg.indexOf('Access denied') !== -1) return '用户名或密码错误，请检查 root 的密码是否正确';
+        if (msg.indexOf('ECONNREFUSED') !== -1) return '无法连接到 MySQL 服务，请确认 MySQL 是否已启动';
+        if (msg.indexOf('Unknown database') !== -1) return '数据库不存在，请先在 MySQL 中创建该数据库';
+        if (msg.indexOf('getaddrinfo') !== -1 || msg.indexOf('ENOTFOUND') !== -1) return '主机地址错误，请检查 Host 配置';
+        if (msg.indexOf('ETIMEDOUT') !== -1) return '连接超时，请检查主机地址或防火墙设置';
+        return '';
+      }
+
+      peiwanxin_btn.addEventListener('click', function () {
+        var peiwanxin_user = document.getElementById('peiwanxin_user').value.trim();
+        var peiwanxin_password = document.getElementById('peiwanxin_password').value;
+        var peiwanxin_host = document.getElementById('peiwanxin_host').value.trim();
+        var peiwanxin_database = document.getElementById('peiwanxin_database').value.trim();
+
+        peiwanxin_hideResult();
+        peiwanxin_btn.disabled = true;
+        peiwanxin_btn.textContent = '连接中...';
+
+        console.log('[DB Test] 请求参数:', { user: peiwanxin_user, host: peiwanxin_host, database: peiwanxin_database });
+
+        fetch('/api/db-test', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            user: peiwanxin_user,
+            password: peiwanxin_password,
+            host: peiwanxin_host,
+            database: peiwanxin_database
+          })
+        })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          console.log('[DB Test] 响应数据:', data);
+          if (data.code === 0) {
+            peiwanxin_showResult(true, data.msg, data.data);
+          } else {
+            console.error('[DB Test] 失败:', data.msg);
+            peiwanxin_showResult(false, data.msg);
+          }
+        })
+        .catch(function (err) {
+          console.error('[DB Test] 请求异常:', err);
+          peiwanxin_showResult(false, '请求异常：' + err.message);
+        })
+        .finally(function () {
+          peiwanxin_btn.disabled = false;
+          peiwanxin_btn.textContent = '连接数据库';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

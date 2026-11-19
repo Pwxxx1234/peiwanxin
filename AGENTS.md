@@ -10,7 +10,7 @@
   并以 express.static 托管 frontend/ 目录
   后端支持所有跨域访问。
 - 后端依赖安装：优先 cnpm i 包名；失败或超时则使用 npm i 包名
-- 数据库：MySQL （用户名 root、密码：123456）：
+- 数据库：MySQL （用户名 root、密码：root）：
 - 数据库凭据写入 backend/.env（变量名：DB_USER、DB_PASSWORD、
   DB_HOST、DB_NAME），不得出现在代码或 AGENTS.md 中；
   .env 同时加入 .gitignore
