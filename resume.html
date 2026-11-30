@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>葛聪慧 - 个人简历</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    line-height: 1.8;
+    padding: 40px 20px;
+}
+.resume {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    padding: 48px 48px 40px;
+    text-align: center;
+}
+.header h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+    letter-spacing: 4px;
+}
+.header .title {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+.header .contact {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 14px;
+}
+.header .contact span {
+    background: rgba(255,255,255,0.15);
+    padding: 6px 14px;
+    border-radius: 20px;
+}
+.section {
+    padding: 32px 48px;
+    border-bottom: 1px solid #f0f0f0;
+}
+.section:last-child { border-bottom: none; }
+.section-title {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #667eea;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #667eea;
+}
+.section-title::before {
+    content: "";
+    width: 6px;
+    height: 22px;
+    background: #667eea;
+    border-radius: 3px;
+    margin-right: 10px;
+}
+.education-item, .exp-item {
+    margin-bottom: 20px;
+}
+.item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+.item-head h3 {
+    font-size: 16px;
+    color: #333;
+}
+.item-head .time {
+    color: #888;
+    font-size: 14px;
+}
+.item-head .location {
+    color: #667eea;
+    font-weight: normal;
+}
+.item-sub {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+ul {
+    padding-left: 20px;
+}
+ul li {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 4px;
+}
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+.skill-group h4 {
+    font-size: 14px;
+    color: #667eea;
+    margin-bottom: 8px;
+}
+.skill-group p {
+    font-size: 14px;
+    color: #555;
+}
+.skill-tag {
+    display: inline-block;
+    background: #f0f2ff;
+    color: #667eea;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    margin: 2px 4px 2px 0;
+}
+.project-card {
+    background: #fafbff;
+    border-left: 4px solid #667eea;
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+}
+.project-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.project-head h3 {
+    font-size: 16px;
+    color: #333;
+}
+.project-tech {
+    font-size: 13px;
+    color: #888;
+}
+.project-desc {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+.honors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+.honor-item {
+    background: #fafafa;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+.honor-item .date {
+    color: #888;
+    font-size: 12px;
+    display: block;
+    margin-top: 4px;
+}
+.self-eval {
+    font-size: 14px;
+    color: #555;
+    text-align: justify;
+}
+.self-eval p {
+    margin-bottom: 6px;
+}
+@media print {
+    body { padding: 0; background: #fff; }
+    .resume { box-shadow: none; border-radius: 0; }
+}
+@media (max-width: 600px) {
+    .section { padding: 24px 20px; }
+    .header { padding: 32px 20px; }
+    .header h1 { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+<div class="resume">
+
+    <div class="header">
+        <h1>葛聪慧</h1>
+        <div class="title">前端开发工程师 / 全栈开发工程师</div>
+        <div class="contact">
+            <span>📱 138-0000-0000</span>
+            <span>✉️ geconghui@example.com</span>
+            <span>📍 北京</span>
+            <span>🔗 github.com/geconghui</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">教育背景</div>
+        <div class="education-item">
+            <div class="item-head">
+                <h3>XX 大学 <span class="location">计算机科学与技术 · 本科</span></h3>
+                <span class="time">2022.09 - 2026.06</span>
+            </div>
+            <div class="item-sub">GPA：3.8 / 4.0 （专业排名前 10%）</div>
+            <ul>
+                <li>主修课程：数据结构、计算机网络、数据库原理、操作系统、Web 开发技术、人工智能导论</li>
+                <li>获奖情况：国家奖学金、校优秀学生干部、蓝桥杯编程大赛二等奖</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">专业技能</div>
+        <div class="skills">
+            <div class="skill-group">
+                <h4>编程语言</h4>
+                <p>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">TypeScript</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Java</span>
+                </p>
+            </div>
+            <div class="skill-group">
+                <h4>前端技术</h4>
+                <p>
+                    <span class="skill-tag">HTML5</span>
+                    <span class="skill-tag">CSS3</span>
+                    <span class="skill-tag">Vue 3</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">Tailwind CSS</span>
+                    <span class="skill-tag">Vite</span>
+                </p>
+            </div>
+            <div class="skill-group">
+                <h4>后端与数据库</h4>
+                <p>
+                    <span class="skill-tag">Supabase</span>
+                    <span class="skill-tag">PostgreSQL</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">RESTful API</span>
+                </p>
+            </div>
+            <div class="skill-group">
+                <h4>其他</h4>
+                <p>
+                    <span class="skill-tag">Git</span>
+                    <span class="skill-tag">AI 应用开发</span>
+                    <span class="skill-tag">Prompt Engineering</span>
+                    <span class="skill-tag">CET-6</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">项目经验</div>
+        <div class="project-card">
+            <div class="project-head">
+                <h3>AI 新闻聚合平台</h3>
+                <span class="time">2026.11 · 独立开发</span>
+            </div>
+            <div class="project-tech">技术栈：HTML5 + CSS3 + JavaScript · Supabase（PostgreSQL）· REST API</div>
+            <p class="project-desc">
+                面向 AI 领域的新闻聚合平台，用户可浏览、搜索、筛选 AI 领域资讯，支持多分类导航和详情查看。
+            </p>
+            <ul>
+                <li>设计并搭建 Supabase 云数据库表结构，包含标题、摘要、分类、浏览量等 12 个字段，建立分类和时间索引优化查询性能</li>
+                <li>实现前端与 Supabase REST API 的完整对接，完成新闻列表加载、条件查询、分类筛选等核心功能</li>
+                <li>使用原生 JavaScript 实现搜索过滤、相对时间格式化、详情弹窗等交互，无框架依赖，加载速度快</li>
+                <li>采用响应式布局，适配 PC 和移动端浏览器；使用 Flexbox 和 Grid 实现自适应卡片网格</li>
+                <li>设计并录入 20 条模拟数据，涵盖大模型、AI 应用、AI 研究、行业动态四大分类</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">工作/实习经历</div>
+        <div class="exp-item">
+            <div class="item-head">
+                <h3>XX 科技有限公司 <span class="location">前端开发实习生</span></h3>
+                <span class="time">2025.07 - 2025.09</span>
+            </div>
+            <ul>
+                <li>参与公司官网改版，负责首页和产品详情页的独立开发</li>
+                <li>使用 Vue 3 + Element Plus 重构后台管理系统的用户模块</li>
+                <li>协助解决线上 bug，参与团队代码 Review，提出多项重构建议</li>
+                <li>独立完成 3 个功能模块，通过懒加载和代码分割提升页面加载速度约 30%</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">证书与荣誉</div>
+        <div class="honors">
+            <div class="honor-item">🏆 全国大学生软件创新大赛 三等奖<span class="date">2025.06</span></div>
+            <div class="honor-item">🥈 蓝桥杯 Java 组 国赛二等奖<span class="date">2024.12</span></div>
+            <div class="honor-item">📄 全国计算机等级考试 四级（数据库）<span class="date">2024.11</span></div>
+            <div class="honor-item">📚 CET-6（560 分）<span class="date">2023.12</span></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">自我评价</div>
+        <div class="self-eval">
+            <p>• 对前端开发有浓厚兴趣，喜欢探索新技术，持续关注 AI + Web 应用方向的前沿动态</p>
+            <p>• 具备良好的编程习惯和代码规范意识，注重用户体验和代码可维护性</p>
+            <p>• 学习能力强，善于独立思考和问题排查，也乐于团队协作与分享</p>
+            <p>• 有责任心，能按时高质量完成任务，抗压能力强</p>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
